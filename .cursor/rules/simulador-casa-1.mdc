@@ -12,7 +12,7 @@ Proyecto **React 19 + TypeScript + Vite 6 + Three.js `0.174.0`**. Repo `https://
 - `src/config/projectConfig.ts`: Medidas, cotas, coordenadas Ibarra, etapas, capas, MEP, cámaras y datos comerciales (`showPrices: false`, `telefono: ""`).
 - `src/scene/ProceduralHouseBuilder.ts` y `src/scene/materials.ts`: Geometría procedural y materiales PBR sincronizados con `..\casa 1\acabados\` (porcelanato frontal, lateral derecho negro, pérgola techo `z = 7.42..7.6`, área picnic/BBQ posterior, árboles en `(9.6, 14.6)` / `(10.9, 17.2)` y antepecho frontal `≤ 0,20 m`).
 - `src/scene/HouseModelAdapter.ts`: Interfaz común procedural / `.glb` (`VITE_MODEL_GLB_URL`).
-- `src/components/BottomPanel.tsx`, `TopBar.tsx`, `HowToGetModal.tsx`: HUD flotante con 6 pestañas exactas.
+- `src/components/BottomPanel.tsx`, `TopBar.tsx`, `HowToGetModal.tsx`: HUD flotante con 6 pestañas exactas y modal de acceso con videos `public/media/ruta-1-1km.mp4` y `ruta-1-3km.mp4`.
 
 ## Validación y deploy
 

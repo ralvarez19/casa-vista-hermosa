@@ -78,14 +78,49 @@ export const PROJECT_CONFIG = {
       'Proyección 3D referencial. Acabados, cerramiento y condiciones según contrato. Sin mobiliario.',
   },
   access: {
-    videoUrl: '/media/Casa_1_Accesos_Animados.mp4',
+    videoUrl: '/media/ruta-1-1km.mp4',
     startPointName: 'Polideportivo de Los Ceibos',
     startPinUrl: 'https://maps.app.goo.gl/XiNyicGvzGjrvnXq9',
-    sharedRoadName: 'Av. Río Aguarico (tramo común)',
-    branchRoadName: 'Vía Santa Rosa del Tejar (dos accesos alternos)',
+    sharedRoadName: 'Av. El Retorno → Av. Río Aguarico (tramo común)',
+    branchRoadName: 'Vía Santa Rosa del Tejar (dos rutas desde 4 min)',
+    destinationSectorName: 'La Pradera 2 · El Tejar, Ibarra',
     sitePinName: 'Ubicación de Casa 1 (Obra)',
     sitePinUrl: 'https://maps.app.goo.gl/bR9zn7N7nwR7AUAA6',
     nearbyLandmarkName: 'El Alpargate de los Tejares (referencia posterior, más adelante)',
+    routes: [
+      {
+        id: 'ruta-1-1' as const,
+        label: 'Ruta Principal · 1,1 km',
+        badge: '4 min · 1,1 km',
+        tag: 'Ruta Principal',
+        accentHex: '#38bdf8',
+        summary:
+          'Ingreso más directo desde el Polideportivo Los Ceibos por Av. El Retorno, tramo recto de Río Aguarico y giro hacia Vía Sta. Rosa del Tejar hasta La Pradera 2.',
+        videoUrl: '/media/ruta-1-1km.mp4',
+        steps: [
+          'Punto A: Polideportivo de Los Ceibos (Av. El Retorno)',
+          'Tramo común por Av. Río Aguarico hacia el sureste',
+          'Subida por Vía Sta. Rosa del Tejar hasta el ingreso',
+          'Punto B: Casa 1 en Venta (La Pradera 2, antes de El Alpargate)',
+        ],
+      },
+      {
+        id: 'ruta-1-3' as const,
+        label: 'Ruta Alterna · 1,3 km',
+        badge: '4 min · 1,3 km',
+        tag: 'Vía Sta. Rosa · El Gran Jardín',
+        accentHex: '#f59e0b',
+        summary:
+          'Recorrido por Av. El Retorno y Av. Río Aguarico pasando junto a El Gran Jardín Eventos, con curva amplia hacia Vía Sta. Rosa del Tejar hasta La Pradera 2.',
+        videoUrl: '/media/ruta-1-3km.mp4',
+        steps: [
+          'Punto A: Polideportivo de Los Ceibos (Av. El Retorno)',
+          'Av. Río Aguarico pasando junto a El Gran Jardín Eventos',
+          'Curva superior por Vía Sta. Rosa del Tejar (zona tranquila)',
+          'Destino: Casa 1 en Venta (La Pradera 2 · El Tejar)',
+        ],
+      },
+    ],
   },
   model: {
     /**

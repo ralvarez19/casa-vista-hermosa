@@ -24,7 +24,7 @@ npm run preview
 
 ## Funcionalidades implementadas
 
-- **HUD superior:** Título `Casa 1 · El Tejar, Ibarra`, áreas independientes de construcción (**171,69 m²**) y terreno (**288,55 m²**), botón **Tour guiado automático** (fachada → sala → cocina → planta alta → terraza → atardecer exterior → cierre «Agenda tu visita») y acceso discreto **Cómo llegar** (clip animado + croquis SVG interactivo + enlaces a Google Maps manteniendo separados el pin de la obra y la referencia del Alpargate de los Tejares).
+- **HUD superior:** Título `Casa 1 · El Tejar, Ibarra`, áreas independientes de construcción (**171,69 m²**) y terreno (**288,55 m²**), botón **Tour guiado automático** (fachada → sala → cocina → planta alta → terraza → atardecer exterior → cierre «Agenda tu visita») y acceso discreto **Cómo llegar** con selector entre dos animaciones Remotion de ruta (**Ruta Principal · 1,1 km / 4 min** y **Ruta Alterna · 1,3 km / 4 min**, desde Polideportivo Los Ceibos por Av. El Retorno → Av. Río Aguarico → Vía Sta. Rosa del Tejar hasta **La Pradera 2**), croquis SVG interactivo y enlaces a Google Maps manteniendo separados el pin de la obra y la referencia del Alpargate de los Tejares.
 - **Panel inferior con seis pestañas:**
   1. **Construcción:** Slider `0–100 %`, botón Play/Pausa «Reproducir obra» y «Ver recorrido». Recorre terreno inicial → excavación → cimentación y contrapiso (visible antes de los muros) → estructura/gradas/losas → mampostería y planta alta → fachada/acabados → jardinería y mobiliario.
   2. **Capas:** 8 toggles independientes (**Entorno**, **Jardinería**, **Fachada**, **Mobiliario**, **Muros y acabados**, **Estructura**, **Cimentación**, **Instalaciones**) compuestos deterministamente con el progreso de obra y el filtro de planta.
