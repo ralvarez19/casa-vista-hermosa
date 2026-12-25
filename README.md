@@ -1,6 +1,9 @@
 # Simulador 3D Interactivo · Casa 1 (El Tejar, Ibarra)
 
-Aplicación web interactiva de preventa en **React + TypeScript + Vite + Three.js** para **Casa 1**, vivienda residencial de dos plantas con terraza accesible en El Tejar, Ibarra, Ecuador.
+Aplicación web interactiva de preventa en **React 19 + TypeScript + Vite 6 + Three.js (`0.174.0`)** para **Casa 1**, vivienda residencial de dos plantas con terraza accesible, pérgola superior y área de picnic/BBQ posterior en El Tejar, Ibarra, Ecuador.
+
+- **Repositorio GitHub:** `https://github.com/ralvarez19/casa-vista-hermosa.git` (`main`)
+- **Despliegue en Vercel:** `https://simulador-casa-1.vercel.app` *(proyecto `simulador-casa-1`, protegido con `vercel_authentication`)*
 
 ## Instalación y ejecución local
 
@@ -25,10 +28,11 @@ npm run preview
 - **Panel inferior con seis pestañas:**
   1. **Construcción:** Slider `0–100 %`, botón Play/Pausa «Reproducir obra» y «Ver recorrido». Recorre terreno inicial → excavación → cimentación y contrapiso (visible antes de los muros) → estructura/gradas/losas → mampostería y planta alta → fachada/acabados → jardinería y mobiliario.
   2. **Capas:** 8 toggles independientes (**Entorno**, **Jardinería**, **Fachada**, **Mobiliario**, **Muros y acabados**, **Estructura**, **Cimentación**, **Instalaciones**) compuestos deterministamente con el progreso de obra y el filtro de planta.
-  3. **Plantas:** Aislamiento de **Casa completa**, **Cubierta**, **Planta Alta** y **Planta Baja** + accesos rápidos de cámara (**Entrar a la sala**, **Cocina y comedor**, **Dormitorio máster**, **Patio / Exterior**, **Vista general**).
+  3. **Plantas:** Aislamiento de **Casa completa**, **Cubierta**, **Planta Alta** y **Planta Baja** + accesos rápidos de cámara (**Entrar a la sala**, **Cocina y comedor**, **Dormitorio máster**, **Patio / Exterior** apuntando al área picnic/BBQ posterior, **Vista general**). `projectConfig.ts` incluye además los presets `terraza` y `atardecer`.
   4. **Instalaciones:** Modo **Rayos X** (muros y estructura semitransparentes en azul) y filtros para **Todas**, **Agua fría** (azul), **Agua caliente** (rojo, *Esquemático*), **Desagüe** (verde), **Electricidad** (amarillo) y **Datos / Internet** (cian, *Esquemático*), restaurando los materiales originales al salir.
   5. **Asoleamiento:** Slider continuo `06:00–20:30` en hora local de Ibarra (`America/Guayaquil`), fechas `21 marzo`, `21 junio` y `21 diciembre`, cielo procedimental `Sky`, ajuste de azimut norte y encendido gradual cálido de luces interiores al atardecer.
   6. **Cortes:** Planos de recorte nativos WebGL (`renderer.localClippingEnabled`) en modos **Sin corte**, **Longitudinal**, **Transversal** y **Horizontal** con slider continuo en metros, compatibles con Rayos X y niveles.
+- **Acabados y arquitectura exterior actualizados:** Revestimiento de porcelanato gris frontal en volumen PA/antepecho, fachada lateral derecha negra, pérgola metálica negra superior en terraza (`+5,60 m`, vigas a ras `z = 7,42..7,60 m`), área de picnic/BBQ trasera con pérgola negra calada, mesa y parrilla, y árboles traseros reubicados a `(9,6, 14,6)` y `(10,9, 17,2)` para despejar el patio.
 
 ---
 
@@ -55,7 +59,7 @@ Todos los parámetros del proyecto están centralizados en `src/config/projectCo
 
 El adaptador `src/scene/HouseModelAdapter.ts` comparte una interfaz común entre la geometría procedimental nativa y cualquier archivo `.glb` externo:
 
-1. **En Blender** (por ejemplo desde `Modelo_casa_1/revision_20261213/Casa_1_Terraza_Jardinera.blend`):
+1. **En Blender** (por ejemplo desde `Modelo_casa_1/revision_20261213/Casa_1_Terraza_Jardinera.blend` o el generador):
    - Mantén unidades en **metros** (`1 BU = 1 m`) y centra el lote cerca del origen.
    - Nombra colecciones/objetos usando prefijos claros para que el adaptador asigne automáticamente nivel, capa y etapa (por ejemplo: `PB_`, `PA_`, `CUB_`, `Plinto_`, `Contrapiso_`, `Columna_`, `Losa_`, `Ventana_`, `Vidrio_`, `Sofa_`, `Arbol_`, `MEP_agua_fria_`), o añade propiedades personalizadas en `userData.simMeta`.
    - Exporta con **File → Export → glTF 2.0 (.glb)** activando **+Y Up** y **Apply Modifiers**.
