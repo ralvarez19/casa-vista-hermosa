@@ -1028,9 +1028,58 @@ export function buildProceduralHouse(mats: MaterialLibrary): ProceduralHouseResu
   ]) {
     addBush(x, y, 0.02, 0.28, mats.ornamentalGrass, 'terreno');
   }
-  addTree(1.6, 16.9, 3.2, 1.05);
-  addTree(5.2, 17.1, 3.5, 1.15);
-  addTree(10.6, 16.4, 2.9, 0.95);
+  addTree(9.6, 14.6, 3.2, 1.05);
+  addTree(10.9, 17.2, 3.4, 1.05);
+
+  // Pérgola metálica negra superior de terraza (+5,60 m, apoyada a ras sobre el pretil)
+  addBox('Pergola_Techo_VigaFrente', 0.0, 3.6, -1.48, -1.34, 7.42, 7.6, mats.aluminumBlack, fachCubMeta);
+  addBox('Pergola_Techo_VigaFondo', 0.0, 3.6, 8.48, 8.62, 7.42, 7.6, mats.aluminumBlack, fachCubMeta);
+  addBox('Pergola_Techo_VigaDer', 3.48, 3.62, -1.48, 8.62, 7.42, 7.6, mats.aluminumBlack, fachCubMeta);
+  addBox('Pergola_Techo_VigaIzq', 0.0, 0.14, -1.48, 8.62, 7.42, 7.6, mats.aluminumBlack, fachCubMeta);
+  addBox('Pergola_Techo_PilarFrontIzq', 0.06, 0.18, -1.48, -1.36, 6.5, 7.46, mats.aluminumBlack, fachCubMeta);
+  addBox('Pergola_Techo_PilarFrontDer', 3.46, 3.58, -1.48, -1.36, 6.5, 7.46, mats.aluminumBlack, fachCubMeta);
+  addBox('Pergola_Techo_PilarFondo', 3.46, 3.58, 8.46, 8.58, 6.5, 7.46, mats.aluminumBlack, fachCubMeta);
+  for (let y = -1.24; y <= 8.38; y += 0.24) {
+    const inCajaY = y >= 2.02 && y <= 4.54;
+    const xStart = inCajaY ? 2.92 : 0.12;
+    addBox('Pergola_Techo_Lama', xStart, 3.5, y - 0.024, y + 0.024, 7.46, 7.58, mats.aluminumBlack, fachCubMeta);
+  }
+
+  // Área de Picnic / BBQ posterior detrás del ala (x: 0.05..4.75, y: 14.65..18.35)
+  addBox('Picnic_Cama_Grava', 0.02, 4.84, 14.62, 18.38, 0.0, 0.028, mats.gravel, jardMeta, false, true);
+  for (let px = 0; px < 4; px++) {
+    for (let py = 0; py < 4; py++) {
+      const lx0 = 0.08 + px * 1.15;
+      const ly0 = 14.68 + py * 0.9;
+      addBox('Picnic_Loseta', lx0, lx0 + 1.07, ly0, ly0 + 0.84, 0.005, 0.052, mats.paver, jardMeta, false, true);
+    }
+  }
+  addBox('Pergola_Picnic_VigaExt', 4.38, 4.52, 14.64, 18.38, 2.7, 2.86, mats.aluminumBlack, fachPbMeta);
+  addBox('Pergola_Picnic_VigaFront', 0.02, 4.52, 14.64, 14.78, 2.7, 2.86, mats.aluminumBlack, fachPbMeta);
+  addBox('Pergola_Picnic_VigaFondo', 0.02, 4.52, 18.24, 18.38, 2.7, 2.86, mats.aluminumBlack, fachPbMeta);
+  for (const pyCol of [14.68, 16.5, 18.28]) {
+    addBox('Pergola_Picnic_Col', 4.39, 4.51, pyCol - 0.06, pyCol + 0.06, 0.04, 2.74, mats.aluminumBlack, fachPbMeta);
+  }
+  for (let y = 14.88; y <= 18.14; y += 0.22) {
+    addBox('Pergola_Picnic_Lama', 0.12, 4.4, y - 0.022, y + 0.022, 2.74, 2.85, mats.aluminumBlack, fachPbMeta);
+  }
+  addBox('Picnic_BBQ_Base', 0.35, 3.05, 17.68, 18.32, 0.05, 0.88, mats.microcement, mobPb);
+  addBox('Picnic_BBQ_Meson', 0.32, 3.08, 17.64, 18.34, 0.88, 0.93, mats.quartz, mobPb);
+  addBox('Picnic_BBQ_Parrilla', 1.55, 2.45, 17.74, 18.24, 0.93, 1.06, mats.steel, mobPb);
+  addBox('Picnic_BBQ_Parrilla_Tapa', 1.58, 2.42, 18.08, 18.24, 1.06, 1.28, mats.steel, mobPb);
+  addBox('Picnic_BBQ_Fregadero', 0.62, 1.18, 17.78, 18.18, 0.925, 0.94, mats.steel, mobPb);
+  addBox('Picnic_Mesa_Tablero', 1.45, 3.05, 15.65, 16.55, 0.72, 0.77, mats.woodWalnut, mobPb);
+  addBox('Picnic_Mesa_Pata_1', 1.55, 1.61, 15.78, 16.42, 0.05, 0.72, mats.aluminumBlack, mobPb);
+  addBox('Picnic_Mesa_Pata_2', 2.89, 2.95, 15.78, 16.42, 0.05, 0.72, mats.aluminumBlack, mobPb);
+  for (const [sx, sy] of [
+    [1.85, 15.32],
+    [2.65, 15.32],
+    [1.85, 16.88],
+    [2.65, 16.88],
+  ]) {
+    addBox('Picnic_Silla_Base', sx - 0.2, sx + 0.2, sy - 0.18, sy + 0.18, 0.05, 0.47, mats.aluminumBlack, mobPb);
+  }
+  addBush(5.02, 15.1, 0.03, 0.36, mats.foliageDark, 'terreno');
 
   // Plantas decorativas en la jardinera de la terraza (frente <= 20 cm)
   for (let i = 0; i < 8; i++) {
@@ -1116,6 +1165,7 @@ export function buildProceduralHouse(mats: MaterialLibrary): ProceduralHouseResu
     [2.1, 6.4, 2.45],   // Cocina
     [5.4, 0.7, 5.15],   // Master
     [4.9, 1.6, 7.2],    // Terraza
+    [2.25, 16.1, 2.55], // Picnic BBQ
   ];
   lightCoords.forEach(([lx, ly, lz], i) => {
     const pt = new THREE.PointLight(0xffb463, 0, 9.5, 1.7);

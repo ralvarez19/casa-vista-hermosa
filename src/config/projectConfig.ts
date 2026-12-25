@@ -266,16 +266,16 @@ export const CAMERA_PRESETS: Record<string, CameraPresetConfig> = {
   },
   patio: {
     id: 'patio',
-    label: 'Patio / Exterior',
-    positionBlender: [12.1, 17.8, 3.2],
-    targetBlender: [4.5, 8.6, 2.6],
+    label: 'Patio / Picnic',
+    positionBlender: [11.6, 17.8, 3.6],
+    targetBlender: [2.8, 15.2, 1.4],
     compatibleFloor: 'completa',
   },
   terraza: {
     id: 'terraza',
     label: 'Terraza',
-    positionBlender: [1.55, -0.35, 7.65],
-    targetBlender: [5.3, 3.5, 6.2],
+    positionBlender: [1.15, -0.35, 7.25],
+    targetBlender: [5.05, 2.35, 6.1],
     compatibleFloor: 'cubierta',
   },
   atardecer: {
