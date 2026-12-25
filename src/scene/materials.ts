@@ -83,6 +83,8 @@ function createNoiseTexture(hexA: string, hexB: string, repeat = 6): THREE.Canva
 export interface MaterialLibrary {
   whiteStucco: THREE.MeshStandardMaterial;
   warmGreyStucco: THREE.MeshStandardMaterial;
+  porcelanatoFachada: THREE.MeshStandardMaterial;
+  panelNegroLateral: THREE.MeshStandardMaterial;
   rawConcrete: THREE.MeshStandardMaterial;
   rawBlock: THREE.MeshStandardMaterial;
   excavationSoil: THREE.MeshStandardMaterial;
@@ -139,6 +141,8 @@ export function createMaterialLibrary(): MaterialLibrary {
   };
 
   const porcelanatoTex = trackTex(createTileTexture('#c9c5bd', '#c2beb6', '#9b968d', 4, 4, 3.5, 3.5, 8));
+  const porcelanatoFachadaTex = trackTex(createTileTexture('#686b70', '#5b5e63', '#36393e', 2, 2, 1.75, 1.85, 16));
+  const panelNegroTex = trackTex(createTileTexture('#2a2d32', '#26292e', '#17191d', 2, 2, 1.4, 1.3, 8));
   const duelaTex = trackTex(createTileTexture('#9c7754', '#8c6948', '#5e4530', 2, 10, 2.5, 2.5, 14));
   const terrazaTex = trackTex(createTileTexture('#bbb4a7', '#b2aba0', '#8d867c', 4, 4, 4, 4, 12));
   const adoquinTex = trackTex(createTileTexture('#777570', '#6a6864', '#474542', 8, 8, 10, 3, 14));
@@ -152,9 +156,19 @@ export function createMaterialLibrary(): MaterialLibrary {
     metalness: 0.0,
   });
   const warmGreyStucco = new THREE.MeshStandardMaterial({
-    color: 0xb5aba0,
-    roughness: 0.84,
+    color: 0xc0b8ae,
+    roughness: 0.82,
     metalness: 0.0,
+  });
+  const porcelanatoFachada = new THREE.MeshStandardMaterial({
+    map: porcelanatoFachadaTex,
+    roughness: 0.42,
+    metalness: 0.04,
+  });
+  const panelNegroLateral = new THREE.MeshStandardMaterial({
+    map: panelNegroTex,
+    roughness: 0.64,
+    metalness: 0.05,
   });
   const rawConcrete = new THREE.MeshStandardMaterial({
     color: 0x8f8e8a,
@@ -391,6 +405,8 @@ export function createMaterialLibrary(): MaterialLibrary {
   const all: THREE.Material[] = [
     whiteStucco,
     warmGreyStucco,
+    porcelanatoFachada,
+    panelNegroLateral,
     rawConcrete,
     rawBlock,
     excavationSoil,
@@ -440,6 +456,8 @@ export function createMaterialLibrary(): MaterialLibrary {
   return {
     whiteStucco,
     warmGreyStucco,
+    porcelanatoFachada,
+    panelNegroLateral,
     rawConcrete,
     rawBlock,
     excavationSoil,

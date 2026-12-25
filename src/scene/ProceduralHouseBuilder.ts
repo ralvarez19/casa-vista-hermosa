@@ -596,7 +596,10 @@ export function buildProceduralHouse(mats: MaterialLibrary): ProceduralHouseResu
 
   // Planta alta (enlucido blanco)
   addWall('Medianera_PA', 'y', 0, -1.42, 8.6, 2.9, 5.4, [], mats.whiteStucco, muroPaMeta);
-  addWall('Volumen_Frontal_PA', 'x', -1.42, 3.5, 7.2, 2.9, 5.4, [], mats.whiteStucco, muroPaMeta, 0.17);
+  addWall('Volumen_Frontal_PA', 'x', -1.42, 3.5, 7.2, 2.9, 5.4, [], mats.porcelanatoFachada, muroPaMeta, 0.17);
+  addBox('Volumen_Frontal_Porcelanato_Frente', 3.495, 7.295, -1.515, -1.495, 2.7, 5.4, mats.porcelanatoFachada, muroPaMeta);
+  addBox('Volumen_Frontal_Porcelanato_RetornoDer', 7.285, 7.31, -1.515, -1.22, 2.7, 5.4, mats.porcelanatoFachada, muroPaMeta);
+  addBox('Volumen_Frontal_Porcelanato_RetornoIzq', 3.485, 3.505, -1.515, -1.335, 2.7, 5.4, mats.porcelanatoFachada, muroPaMeta);
   addWall(
     'Balcon_Fondo_PA',
     'x',
@@ -639,7 +642,7 @@ export function buildProceduralHouse(mats: MaterialLibrary): ProceduralHouseResu
     mats.whiteStucco,
     muroPaMeta
   );
-  // Volumen saliente lateral
+  // Volumen saliente lateral (panel negro mate según acabados)
   addWall(
     'Volumen_Lateral_PA',
     'y',
@@ -649,7 +652,7 @@ export function buildProceduralHouse(mats: MaterialLibrary): ProceduralHouseResu
     2.78,
     6.5,
     [{ a0: 3.45, a1: 4.1, z0: 4.75, z1: 5.1 }],
-    mats.whiteStucco,
+    mats.panelNegroLateral,
     muroPaMeta,
     0.08
   );
@@ -730,9 +733,12 @@ export function buildProceduralHouse(mats: MaterialLibrary): ProceduralHouseResu
   addWall('Pretil_Fondo_Jardinera', 'x', 0, 3.5, 7.2, 5.6, 6.5, [], mats.whiteStucco, muroCubMeta);
   // Muro lateral completado en terraza hasta el borde frontal (altura normal de pretil)
   addWall('Pretil_Lateral_Completo', 'y', 7.2, -1.42, 8.6, 5.6, 6.5, [], mats.whiteStucco, muroCubMeta);
-  // Frente de jardinera frontal / antepecho: MÁXIMO 0.20 m (z: 5.60 -> 5.80 m)
+  // Frente de jardinera frontal / antepecho: MÁXIMO 0.20 m (z: 5.60 -> 5.80 m) en porcelanato frontal
   const planterFrontTop = 5.6 + PROJECT_CONFIG.property.provisionalMeasures.terracePlanterFrontMaxH;
-  addWall('Jardinera_Frente_20cm', 'x', -1.42, 3.5, 7.2, 5.6, planterFrontTop, [], mats.whiteStucco, muroCubMeta, 0.17);
+  addWall('Jardinera_Frente_20cm', 'x', -1.42, 3.5, 7.2, 5.6, planterFrontTop, [], mats.porcelanatoFachada, muroCubMeta, 0.17);
+  addBox('Antepecho_Porcelanato_Frente', 3.495, 7.295, -1.515, -1.495, 5.4, planterFrontTop, mats.porcelanatoFachada, muroCubMeta);
+  addBox('Antepecho_Porcelanato_RetornoDer', 7.285, 7.31, -1.515, -1.22, 5.4, planterFrontTop, mats.porcelanatoFachada, muroCubMeta);
+  addBox('Antepecho_Porcelanato_RetornoIzq', 3.485, 3.505, -1.515, -1.335, 5.4, planterFrontTop, mats.porcelanatoFachada, muroCubMeta);
   addWall('Pretil_Fondo_Terraza', 'x', 8.6, 0, 7.2, 5.6, 6.5, [], mats.whiteStucco, muroCubMeta);
   addWall('Medianera_Terraza', 'y', 0, -1.42, 8.6, 5.6, 7.45, [], mats.whiteStucco, muroCubMeta);
   addBox('Aleta_Fachada', -0.12, 0.1, -1.62, -1.32, 2.7, 7.55, mats.whiteStucco, muroCubMeta);
